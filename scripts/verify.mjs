@@ -10,7 +10,7 @@ const c=createClient({chain:studionet}),{address,reporter,reviewer,token,transac
 const read=(functionName,...args)=>c.readContract({address,functionName,args,transactionHashVariant:'latest-final'})
 const norm=s=>s.replaceAll('\r\n','\n').trimEnd()
 const source=norm(readFileSync('contracts/rpc_cause.py','utf8'))
-assert.equal(norm(await c.getContractCode(address)),source)
+assert.ok(norm(await c.getContractCode(address))===source,'Deployed source does not match repository')
 assert.equal(await read('version'),'rpccause.2')
 console.log('Matched source (LF and terminal whitespace normalized):',createHash('sha256').update(source).digest('hex'))
 const id=await caseId(reporter,token)
