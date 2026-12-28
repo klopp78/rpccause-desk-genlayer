@@ -1,0 +1,7 @@
+CONTROLLED FIXTURE: ExampleRPC, not a real provider claim.
+Service: ExampleRPC
+Endpoint: https://rpc.example.org/
+Incident interval: 2026-12-26T00:00:00Z to 2026-12-27T00:00:00Z.
+For this fixture's endpoint and interval, its monthly API quota was exhausted.
+This fixture states that requests were blocked because that quota had been exhausted.
+No private account usage, billing credentials or real provider status is certified.

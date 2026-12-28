@@ -1,0 +1,7 @@
+CONTROLLED FIXTURE: ExampleRPC, not a real provider claim.
+Service: ExampleRPC
+Endpoint: https://rpc.example.org/
+Incident interval: 2026-12-26T00:00:00Z to 2026-12-27T00:00:00Z.
+This fixture contains no provider incident announcement for this interval.
+This absence alone is not proof that the service was operational.
+A reporter's HTTP 401 alone is not proof of either an outage or quota exhaustion.
