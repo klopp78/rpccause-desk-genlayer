@@ -3,7 +3,7 @@ import {createIcons,Wallet,ArrowUpRight,RefreshCw,Plus,ChevronLeft,ChevronRight,
 import {createClient} from 'genlayer-js'
 import {studionet} from 'genlayer-js/chains'
 import {formatEther} from 'viem'
-import {utf8,caseId,validate,finalized,checkRecord,summary} from './core.js'
+import {utf8,caseId,validate,finalized,checkRecord,summary,inputTime} from './core.js'
 const $=id=>document.getElementById(id)
 createIcons({icons:{Wallet,ArrowUpRight,RefreshCw,Plus,ChevronLeft,ChevronRight,X}})
 const reader=createClient({chain:studionet})
@@ -12,7 +12,6 @@ const {address}=deployment,pending='rpccause:'+address
 let actor,wallet,client,busy=false,offset=0,selected='',revision=null
 const labels={quota_supported:'Quota supported',incident_supported:'Incident supported',mixed_support:'Mixed support',inconclusive:'Inconclusive',pending:'Awaiting review'}
 const date=t=>new Date(t*1000).toISOString().replace('T',' ').replace('.000Z',' UTC')
-const inputTime=t=>new Date(t*1000).toISOString().slice(0,16)
 const show=t=>{$('notice').textContent=t}
 const add=(el,tag,text,cls='')=>{
  const n=document.createElement(tag);n.className=cls;n.textContent=text;el.append(n);return n

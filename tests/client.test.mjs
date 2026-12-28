@@ -1,8 +1,12 @@
 import{webcrypto}from'node:crypto'
 import{test}from'node:test'
 import assert from'node:assert/strict'
-import{canonical,digest,sha,caseId,finalized,validate,checkRecord,summary}from'../src/core.js'
+import{canonical,digest,sha,caseId,finalized,validate,checkRecord,summary,inputTime}from'../src/core.js'
 globalThis.crypto??=webcrypto
+test('revision interval preserves exact UTC seconds',()=>{
+ const t=1798243237
+ assert.equal(Date.parse(inputTime(t)+'Z')/1000,t)
+})
 test('canonical encoding preserves Unicode and sorted fields',()=>{
  assert.equal(canonical({z:'中文',a:'é'}),'{"a":"\\u00e9","z":"\\u4e2d\\u6587"}')
 })
