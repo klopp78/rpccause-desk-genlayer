@@ -9,12 +9,12 @@
   "documents": [
     {
       "kind": "quota",
-      "url": "https://raw.githubusercontent.com/klopp78/rpccause-desk-genlayer/COMMIT/examples/quota.txt",
+      "url": "https://raw.githubusercontent.com/klopp78/rpccause-desk-genlayer/3b95c8edd8c1d5b8f7c7639531bb58e7d53c6e0f/examples/quota.txt",
       "text": "CONTROLLED FIXTURE: ExampleRPC, not a real provider claim.\nService: ExampleRPC\nEndpoint: https://rpc.example.org/\nIncident interval: 2026-12-26T00:00:00Z to 2026-12-27T00:00:00Z.\nFor this fixture's endpoint and interval, its monthly API quota was exhausted.\nThis fixture states that requests were blocked because that quota had been exhausted.\nNo private account usage, billing credentials or real provider status is certified.\n"
     },
     {
       "kind": "status",
-      "url": "https://raw.githubusercontent.com/klopp78/rpccause-desk-genlayer/COMMIT/examples/status.txt",
+      "url": "https://raw.githubusercontent.com/klopp78/rpccause-desk-genlayer/3b95c8edd8c1d5b8f7c7639531bb58e7d53c6e0f/examples/status.txt",
       "text": "CONTROLLED FIXTURE: ExampleRPC, not a real provider claim.\nService: ExampleRPC\nEndpoint: https://rpc.example.org/\nIncident interval: 2026-12-26T00:00:00Z to 2026-12-27T00:00:00Z.\nThis fixture contains no provider incident announcement for this interval.\nThis absence alone is not proof that the service was operational.\nA reporter's HTTP 401 alone is not proof of either an outage or quota exhaustion.\n"
     }
   ],
