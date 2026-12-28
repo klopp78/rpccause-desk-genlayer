@@ -23,13 +23,17 @@ https://klopp78.github.io/rpccause-desk-genlayer/
    the last 90 days; reported HTTP 400-599; a short public observation; and a distinct
    named reviewer. Endpoint/source URLs must be unambiguous HTTPS DNS URLs without queries.
 3. Supply separate quota and provider-status references and their complete UTF-8 texts
-   (30-6,000 bytes each). The fixed texts are content-bound at filing; retrieval later
+   (30-6,000 bytes each), plus exact supporting anchors selected in those texts.
+   The fixed texts and anchors are content-bound at filing; retrieval later
    must match them exactly. References need not be independent authorities.
 4. Confirm the displayed estimated test-GEN fee. The app derives a nonce-specific case
    ID before sending; it does not read a global latest record to identify your case.
 5. The named reviewer connects and runs Assess evidence before the deadline.
    Validators independently fetch both full sources, compare raw validated model fields,
    source states, full snapshot hashes and classification against the same immutable scope.
+   Models return three strict booleans only. Exported positive anchors come from the
+   precommitted documents, never model-generated wording. The full context and anchors
+   are assessed together; an anchor's mere presence does not produce positive support.
 6. The reporter acknowledges the finalized review, or revises its evidence while retaining
    the service, endpoint, interval and reviewer. No approval carries into a revision.
    Acknowledgment also records an inconclusive result; it does not turn it into a pass.

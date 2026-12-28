@@ -11,8 +11,7 @@ BASE=1798425923
 U,V='https://evidence.example.org/quota.txt','https://status.example.org/incident.txt'
 QUOTA=(ROOT/'examples/quota.txt').read_text()
 STATUS=(ROOT/'examples/status.txt').read_text()
-OK=dict(scope_matches=True,quota_supported=True,incident_supported=False,
-        quota_anchor='its monthly API quota was exhausted.',incident_anchor='')
+OK=dict(scope_matches=True,quota_supported=True,incident_supported=False)
 
 def pack(v):
     return json.dumps(v,sort_keys=True,separators=(',',':'),ensure_ascii=True)
@@ -107,8 +106,9 @@ def test_source_failure_never_classifies_from_http_code(env,q,code):
     assert r['classification']=='inconclusive' and r['reason']=='unverified_source'
 
 def test_ambiguous_and_mixed_are_explicit(env):
-    r=assess(env,dict(OK,quota_supported=False,quota_anchor=''))['assessment']['result']
+    r=assess(env,dict(OK,quota_supported=False))['assessment']['result']
     assert r['classification']=='inconclusive'
+    assert r['reason']=='compared'
     assert not r['claims']['quota_supported']
 
 def test_incident_support(env):
@@ -116,18 +116,18 @@ def test_incident_support(env):
     incident=STATUS+'For this controlled fixture, a provider incident affected the endpoint in this interval.\n'
     m=json.loads(manifest())
     m['documents'][1]['text']=incident
+    m['documents'][1]['anchor']='a provider incident affected the endpoint in this interval.'
     rid=c.file_case(pack(m),'incident-001','-')
-    r=assess((vm,c,rid),dict(OK,quota_supported=False,quota_anchor='',incident_supported=True,
-        incident_anchor='a provider incident affected the endpoint in this interval.'),status=incident)['assessment']['result']
+    r=assess((vm,c,rid),dict(OK,quota_supported=False,incident_supported=True),status=incident)['assessment']['result']
     assert r['classification']=='incident_supported'
 
 def test_mixed_support_is_not_silently_normalized(env):
     vm,c,_=env
     incident=STATUS+'A provider incident affected the endpoint in this interval.\n'
     m=json.loads(manifest());m['documents'][1]['text']=incident
+    m['documents'][1]['anchor']='A provider incident affected the endpoint in this interval.'
     rid=c.file_case(pack(m),'mixed-001','-')
-    r=assess((vm,c,rid),dict(OK,incident_supported=True,
-        incident_anchor='A provider incident affected the endpoint in this interval.'),status=incident)['assessment']['result']
+    r=assess((vm,c,rid),dict(OK,incident_supported=True),status=incident)['assessment']['result']
     assert r['classification']=='mixed_support' and vm.run_validator()
 
 def test_permissions_and_replay(env):
@@ -187,3 +187,16 @@ def test_missing_timestamp(env):
     import genlayer as gl
     gl.message.datetime=None
     with pytest.raises(Exception):c.withdraw(rid)
+
+@pytest.mark.parametrize('value',['','invented evidence anchor'])
+def test_precommitted_anchor_must_exist(env,value):
+    vm,c,rid=env
+    m=json.loads(manifest());m['documents'][0]['anchor']=value
+    with pytest.raises(Exception):c.file_case(pack(m),'bad-anchor','-')
+
+def test_validator_rejects_rewritten_anchor(env):
+    vm,c,rid=env
+    r=assess(env)['assessment']['result']
+    assert r['claims']['quota_anchor']==json.loads(manifest())['documents'][0]['anchor']
+    r['claims']['quota_anchor']='its monthly API quota was exhausted.'
+    assert not vm.run_validator(leader_result=pack(r))

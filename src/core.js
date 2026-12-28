@@ -10,7 +10,7 @@ export async function sha(s){
  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',utf8(s))),x=>x.toString(16).padStart(2,'0')).join('')
 }
 export const digest=v=>sha(canonical(v))
-export const caseId=(reporter,token)=>digest(['rpccause.1',reporter.toLowerCase(),token])
+export const caseId=(reporter,token)=>digest(['rpccause.2',reporter.toLowerCase(),token])
 export function finalized(tx,p){
  if(tx?.statusName!=='FINALIZED'||tx.lifecycle?.state!=='finalized'||tx.lifecycle?.outcome!=='accepted'||
  tx.txExecutionResultName!=='FINISHED_WITH_RETURN'||tx.from_address?.toLowerCase()!==p.actor||

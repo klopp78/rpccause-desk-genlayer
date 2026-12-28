@@ -26,7 +26,7 @@ async function guard(fn){
 }
 async function check(){
  if(!/^0x[0-9a-f]{40}$/i.test(address)||deployment.chainId!==61999)throw Error('Awaiting verified Studionet deployment.')
- if(await read('version')!=='rpccause.1')throw Error('Unexpected contract identity.')
+ if(await read('version')!=='rpccause.2')throw Error('Unexpected contract identity.')
  $('network').href='https://explorer-studio.genlayer.com/address/'+address
 }
 async function get(id){
@@ -85,6 +85,7 @@ async function detail(id){
     const link=add(h,'a','Public source');link.href=d.url;link.target='_blank';link.rel='noreferrer'
     add(col,'pre',d.text)
     const m=add(col,'div','','docmeta'),s=a?.snapshots[i]
+    add(m,'div','Committed anchor: '+d.anchor)
     add(m,'div',s?s.state+' / HTTP '+s.status:'Not fetched by validators yet')
     if(s){add(m,'div','Expected SHA-256: '+s.expected);add(m,'div','Observed SHA-256: '+(s.observed||'unavailable'))}
    })
@@ -156,7 +157,7 @@ function populate(m){
  $('start').value=inputTime(m.start);$('end').value=inputTime(m.end)
  $('httpstatus').value=m.http_status;$('hours').value=m.review_seconds/3600
  for(const [i,prefix]of ['quota','status'].entries()){
-  $(prefix+'url').value=m.documents[i].url;$(i?'statusdoc':'quota').value=m.documents[i].text
+  $(prefix+'url').value=m.documents[i].url;$(i?'statusdoc':'quota').value=m.documents[i].text;$(prefix+'anchor').value=m.documents[i].anchor
  }
 }
 async function edit(r=null){
@@ -174,7 +175,7 @@ $('fixture').onclick=()=>guard(async()=>populate(await(await fetch('./fixture.js
 $('compose').onsubmit=e=>{
  e.preventDefault();guard(async()=>{
   await identity()
-  const m={service:$('service').value,endpoint:$('endpoint').value,start:Date.parse($('start').value+'Z')/1000,end:Date.parse($('end').value+'Z')/1000,http_status:Number($('httpstatus').value),observation:$('observation').value,reviewer:$('reviewer').value.toLowerCase(),review_seconds:Number($('hours').value)*3600,documents:[{kind:'quota',url:$('quotaurl').value,text:$('quota').value},{kind:'status',url:$('statusurl').value,text:$('statusdoc').value}]}
+  const m={service:$('service').value,endpoint:$('endpoint').value,start:Date.parse($('start').value+'Z')/1000,end:Date.parse($('end').value+'Z')/1000,http_status:Number($('httpstatus').value),observation:$('observation').value,reviewer:$('reviewer').value.toLowerCase(),review_seconds:Number($('hours').value)*3600,documents:[{kind:'quota',url:$('quotaurl').value,text:$('quota').value,anchor:$('quotaanchor').value},{kind:'status',url:$('statusurl').value,text:$('statusdoc').value,anchor:$('statusanchor').value}]}
   if(m.documents.some(d=>utf8(d.text).length>6000))throw Error('Each complete source must be at most 6,000 UTF-8 bytes.')
   const token=crypto.randomUUID()
   await send('file_case',[JSON.stringify(m),token,$('parent').value],await caseId(actor,token))

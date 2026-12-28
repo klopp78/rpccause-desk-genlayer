@@ -11,7 +11,7 @@ const read=(functionName,...args)=>c.readContract({address,functionName,args,tra
 const norm=s=>s.replaceAll('\r\n','\n').trimEnd()
 const source=norm(readFileSync('contracts/rpc_cause.py','utf8'))
 assert.equal(norm(await c.getContractCode(address)),source)
-assert.equal(await read('version'),'rpccause.1')
+assert.equal(await read('version'),'rpccause.2')
 console.log('Matched source (LF and terminal whitespace normalized):',createHash('sha256').update(source).digest('hex'))
 const id=await caseId(reporter,token)
 assert.notEqual(reporter,reviewer)
